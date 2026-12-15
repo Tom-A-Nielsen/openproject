@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { type Mock } from 'vitest';
 import { NEVER, Subject } from 'rxjs';
 import { QueryResource } from 'core-app/features/hal/resources/query-resource';
 import { LatestOnly } from 'core-app/features/work-packages/routing/wp-view-base/latest-only';
@@ -40,7 +41,8 @@ function queryWithResults(name:string):QueryResource {
 
 describe('loads of an embedded table that do not come from a refresh', () => {
   let responses:Subject<QueryResource>[];
-  let updateQuerySpace:ReturnType<typeof vi.fn>;
+  let updateQuerySpace:Mock<(query:QueryResource, results:unknown) => void>;
+  let initializeStates:ReturnType<typeof vi.fn>;
   let embedded:WorkPackageEmbeddedTableComponent;
   const request = () => {
     const response = new Subject<QueryResource>();
@@ -58,6 +60,7 @@ describe('loads of an embedded table that do not come from a refresh', () => {
   beforeEach(() => {
     responses = [];
     updateQuerySpace = vi.fn();
+    initializeStates = vi.fn((query:QueryResource) => { updateQuerySpace(query, query.results); });
     embedded = fromPrototype(WorkPackageEmbeddedTableComponent.prototype, {
       reloads: new LatestOnly(),
       querySpace: { query: { value: current }, initialized: { values$: () => NEVER } },
@@ -68,7 +71,7 @@ describe('loads of an embedded table that do not come from a refresh', () => {
       urlParamsHelper: { buildV3GetQueryFromQueryResource: () => ({}) },
       wpListService: { loadQueryFromExisting: request },
       apiv3Service: { queries: { find: request } },
-      wpStatesInitialization: { clearStates: vi.fn(), initializeFromQuery: vi.fn(), updateQuerySpace },
+      wpStatesInitialization: { initializeStates, updateQuerySpace },
       onQueryLoaded: { emit: vi.fn() },
       onError: { emit: vi.fn() },
       cdRef: { markForCheck: vi.fn() },
@@ -105,5 +108,12 @@ describe('loads of an embedded table that do not come from a refresh', () => {
     respond(0, older);
 
     await vi.waitFor(() => expect(updateQuerySpace).toHaveBeenCalledExactlyOnceWith(newer, newer.results));
+  });
+
+  it('initialize the states like the full list when changing the page', async () => {
+    embedded.reloadPage(current);
+    respond(0, newer);
+
+    await vi.waitFor(() => expect(initializeStates).toHaveBeenCalledExactlyOnceWith(newer, newer.results));
   });
 });
