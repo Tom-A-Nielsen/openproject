@@ -1,0 +1,113 @@
+//-- copyright
+// OpenProject is an open source project management software.
+// Copyright (C) the OpenProject GmbH
+//
+// This program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public License version 3.
+//
+// See COPYRIGHT and LICENSE files for more details.
+//++
+
+// Cleaner Gantt chart look, matching the modern work package table:
+// muted header bar, solid flat bars, soft grid, lifted bar on hover.
+// Row height comes from --table-timeline--row-height (see _table_modern).
+
+$timeline-bar-height: 20px
+
+// Header: muted bar in line with the table header
+.wp-table-timeline--header-inner
+  background: var(--bgColor-muted)
+  height: var(--generic-table--header-height)
+  border-top-right-radius: var(--borderRadius-medium)
+  border-bottom-right-radius: var(--borderRadius-medium)
+
+// Header rows are stacked ~10px apart (see wp-timeline-header.directive.ts),
+// so labels get a matching fixed line height to avoid overlapping.
+.wp-timeline--header-element
+  color: var(--fgColor-muted)
+  font-size: 10px
+  line-height: 10px
+  border-color: var(--borderColor-muted) !important
+
+.wp-timeline--header-top-bold-element
+  color: var(--fgColor-default)
+  font-size: 11px
+  line-height: 13px
+  font-weight: var(--base-text-weight-semibold)
+  letter-spacing: 0.04em
+  text-transform: uppercase
+
+.wp-timeline--header-middle-element,
+.wp-timeline--header-day-element
+  border-bottom: none
+
+// Thin, quiet separator between table and timeline
+.work-packages-split-view--left-timeline
+  border-left: 1px solid var(--borderColor-default)
+
+.wp-table-timeline--body
+  outline: none
+
+// Grid: soft lines, light weekend shading
+.wp-timeline--grid-element
+  border-right-color: var(--borderColor-muted)
+
+  &_highlight
+    border-right-color: var(--borderColor-default)
+
+.wp-timeline--non-working-day
+  background-color: var(--bgColor-muted)
+
+// Today: subtle accent line instead of a red dotted one
+#wp-timeline-static-element-today-line
+  width: 0
+  border-left: 1px solid var(--fgColor-accent)
+  opacity: 0.45
+
+// Bars: taller, flat and solid in the type color
+.timeline-element.bar
+  height: $timeline-bar-height
+  border-radius: 3px
+  transition: box-shadow 0.15s ease-in-out
+
+  .timeline-element--bg
+    border-color: transparent
+    border-radius: 3px
+
+  &:hover
+    box-shadow: 0 0 0 3px rgba(15, 65, 181, 0.12), 0 4px 14px rgba(15, 65, 181, 0.18)
+
+  // Keep the date/subject labels vertically centered on the taller bar
+  .labelLeft.not-empty,
+  .containerRight
+    height: $timeline-bar-height
+
+  .labelHoverLeft.not-empty,
+  .labelHoverRight
+    line-height: $timeline-bar-height
+
+// Hovered row lifts its bar as well
+.wp-timeline-cell.row-hovered .timeline-element.bar
+  box-shadow: 0 4px 14px rgba(15, 65, 181, 0.18)
+
+// Milestones: a touch of depth
+.timeline-element.milestone .diamond
+  box-shadow: 0 1px 3px rgba(31, 35, 40, 0.2)
+
+// Dependency lines: neutral gray connectors
+.timeline-element.relation-line
+  background-color: var(--fgColor-muted)
+
+// Keep secondary markers below the taller bar
+// (bar spans 16px–36px within a 52px row)
+.children-duration-bar
+  top: 33px
+
+.baseline-bar
+  top: 39px
+
+.baseline-connector
+  top: 40px
+
+.baseline-connector.milestone
+  top: 40px

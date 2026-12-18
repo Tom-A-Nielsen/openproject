@@ -13,6 +13,11 @@
 // taller rows and a lifted row on hover.
 // Scoped to .work-package-table so other generic tables are unaffected.
 
+// Taller rows. The Gantt timeline reads this variable to size its rows,
+// so table and timeline stay aligned.
+\:root
+  --table-timeline--row-height: 52px
+
 .work-package-table
   thead
     th
@@ -42,7 +47,7 @@
       transition: box-shadow 0.15s ease-in-out
 
       td.wp-table--cell-td
-        height: 52px
+        height: var(--table-timeline--row-height)
 
       &:hover
         position: relative
