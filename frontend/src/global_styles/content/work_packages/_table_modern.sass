@@ -1,0 +1,92 @@
+//-- copyright
+// OpenProject is an open source project management software.
+// Copyright (C) the OpenProject GmbH
+//
+// This program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public License version 3.
+//
+// See COPYRIGHT and LICENSE files for more details.
+//++
+
+// Lighter, airier look for the work package table:
+// muted header bar, pill-shaped status badges, compact type labels,
+// taller rows and a lifted row on hover.
+// Scoped to .work-package-table so other generic tables are unaffected.
+
+.work-package-table
+  thead
+    th
+      background: var(--bgColor-muted)
+      color: var(--fgColor-muted)
+      font-size: 0.75rem
+      font-weight: var(--base-text-weight-semibold)
+      letter-spacing: 0.04em
+      border-bottom: none
+
+      a,
+      a:hover,
+      a:active
+        color: var(--fgColor-muted)
+
+      &:first-child
+        border-top-left-radius: var(--borderRadius-medium)
+        border-bottom-left-radius: var(--borderRadius-medium)
+
+      &:last-child
+        border-top-right-radius: var(--borderRadius-medium)
+        border-bottom-right-radius: var(--borderRadius-medium)
+
+  tbody
+    tr.wp-table--row
+      border-bottom: 1px solid var(--borderColor-muted)
+      transition: box-shadow 0.15s ease-in-out
+
+      td.wp-table--cell-td
+        height: 52px
+
+      &:hover
+        position: relative
+        z-index: 1
+        box-shadow: 0 1px 3px rgba(31, 35, 40, 0.08), 0 4px 14px rgba(15, 65, 181, 0.12)
+
+    // Type: small, spaced uppercase label
+    td.type .__hl_uppercase
+      font-size: 0.75rem
+      font-weight: var(--base-text-weight-semibold)
+      letter-spacing: 0.04em
+
+    // Assignee & co.: smaller avatar, vertically centered with the name
+    td.-contains-avatar .op-principal
+      display: inline-flex
+      align-items: center
+      gap: var(--base-size-8)
+      max-width: 100%
+
+      .op-principal--avatar
+        width: 24px
+        height: 24px
+        margin-right: 0
+        flex-shrink: 0
+
+      .op-principal--name
+        min-width: 0
+        overflow: hidden
+        text-overflow: ellipsis
+
+    // Status: outlined pill with a small colored dot
+    td.status .__hl_dot
+      display: inline-flex
+      align-items: center
+      max-width: 100%
+      padding: 0 var(--base-size-8)
+      line-height: 22px
+      font-size: 0.8125rem
+      border: 1px solid var(--borderColor-default)
+      border-radius: 999px
+      background: var(--bgColor-default)
+
+      &::before
+        width: 8px
+        height: 8px
+        margin-right: 6px
+        vertical-align: 0
