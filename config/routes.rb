@@ -431,6 +431,9 @@ Rails.application.routes.draw do
     resources :rows, only: %i[destroy], controller: "form_configurations/rows", param: :row_key
   end
 
+  get "theme_logo/:filename" => "theme_logos#show",
+      as: "theme_logo",
+      constraints: { filename: /[^\/]+/ }
   get "custom_style/:digest/logo/:field/:filename" => "custom_styles#logo_download",
       as: "custom_style_logo",
       constraints: {
@@ -1168,7 +1171,10 @@ Rails.application.routes.draw do
       resource :users, controller: "/admin/settings/users_settings", only: %i[show update]
       resource :date_format, controller: "/admin/settings/date_format_settings", only: %i[show update]
       resource :icalendar, controller: "/admin/settings/icalendar_settings", only: %i[show update]
-      resource :theme_colors, controller: "/admin/settings/theme_colors_settings", only: %i[show update]
+      resource :theme_colors, controller: "/admin/settings/theme_colors_settings", only: %i[show update] do
+        post :upload_logo
+        delete :remove_logo
+      end
 
       resources :project_reserved_identifiers, only: %i[index destroy] do
         collection do

@@ -39,6 +39,25 @@ module Admin::Settings
       redirect_to action: :show
     end
 
+    def upload_logo
+      error = ThemeLogo.store(params[:logo])
+
+      if error
+        flash[:error] = t("settings.theme_colors.logo_errors.#{error}",
+                          max_size: ActiveSupport::NumberHelper.number_to_human_size(ThemeLogo::MAX_SIZE))
+      else
+        flash[:notice] = t(:notice_successful_update)
+      end
+
+      redirect_to action: :show
+    end
+
+    def remove_logo
+      ThemeLogo.remove
+      flash[:notice] = t(:notice_successful_update)
+      redirect_to action: :show
+    end
+
     protected
 
     def settings_params

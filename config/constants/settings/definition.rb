@@ -1462,6 +1462,11 @@ module Settings
         format: :string,
         default: nil
       },
+      theme_logo_file: {
+        description: "File name of the uploaded theme logo, managed through Administration > Theme.",
+        format: :string,
+        default: nil
+      },
       theme_main_menu_bg_color: {
         description: "Theme main menu background color as #RRGGBB. Blank uses the built-in default.",
         format: :string,

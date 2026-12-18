@@ -39,6 +39,53 @@ See COPYRIGHT and LICENSE files for more details.
   end
 %>
 
+<%= render(Primer::Beta::Subhead.new) do |subhead|
+      subhead.with_heading(tag: :h2, size: :medium) { t("settings.theme_colors.logo_heading") }
+      subhead.with_description { t("settings.theme_colors.logo_description") }
+    end %>
+
+<div class="mb-3 p-3 d-inline-block rounded-2"
+     style="background-color: var(--header-bg-color); min-width: 200px;">
+  <% if ThemeLogo.present? %>
+    <%= image_tag theme_logo_path(filename: ThemeLogo.current_filename),
+                  alt: t("settings.theme_colors.logo_heading"),
+                  style: "max-height: 40px; max-width: 260px; display: block;" %>
+  <% else %>
+    <span style="color: var(--header-item-font-color);"><%= t("settings.theme_colors.logo_default") %></span>
+  <% end %>
+</div>
+
+<%= form_with url: upload_logo_admin_settings_theme_colors_path,
+              multipart: true,
+              class: "d-flex flex-items-center flex-wrap mb-2",
+              style: "gap: 8px;",
+              data: { turbo: false } do |f| %>
+  <%= f.file_field :logo,
+                   accept: ThemeLogo::CONTENT_TYPES.values.uniq.join(","),
+                   required: true,
+                   "aria-label": t("settings.theme_colors.logo_heading") %>
+  <%= render(Primer::Beta::Button.new(type: :submit, scheme: :primary)) { t("settings.theme_colors.logo_upload") } %>
+<% end %>
+
+<% if ThemeLogo.present? %>
+  <%= button_to t("settings.theme_colors.logo_remove"),
+                remove_logo_admin_settings_theme_colors_path,
+                method: :delete,
+                class: "Button Button--secondary Button--medium mb-2",
+                data: { turbo: false } %>
+<% end %>
+
+<p class="color-fg-muted f6 mb-5">
+  <%= t(
+        "settings.theme_colors.logo_caption",
+        max_size: number_to_human_size(ThemeLogo::MAX_SIZE)
+      ) %>
+</p>
+
+<%= render(Primer::Beta::Subhead.new) do |subhead|
+      subhead.with_heading(tag: :h2, size: :medium) { t("settings.theme_colors.colors_heading") }
+    end %>
+
 <%=
   settings_primer_form_with(
     url: admin_settings_theme_colors_path,

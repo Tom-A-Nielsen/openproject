@@ -26,12 +26,21 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 <% theme_variables = ThemeColors.css_variables %>
-<% if theme_variables.any? %>
+<% theme_logo_filename = ThemeLogo.present? && ThemeLogo.current_filename %>
+<% if theme_variables.any? || theme_logo_filename %>
 <style>
+  <% if theme_variables.any? %>
   :root {
   <% theme_variables.each do |variable, value| %>
     --<%= variable %>: <%= value %>;
   <% end %>
   }
+  <% end %>
+  <% if theme_logo_filename %>
+  .op-logo--link,
+  [data-color-mode="dark"] .op-logo--link {
+    background-image: url("<%= theme_logo_path(filename: theme_logo_filename) %>");
+  }
+  <% end %>
 </style>
 <% end %>
