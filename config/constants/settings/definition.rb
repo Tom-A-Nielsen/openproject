@@ -1452,6 +1452,31 @@ module Settings
         # in the Apache repository integration, so it must not be masked.
         secret: false
       },
+      theme_accent_color: {
+        description: "Theme accent and link color as #RRGGBB. Blank uses the built-in default.",
+        format: :string,
+        default: nil
+      },
+      theme_header_bg_color: {
+        description: "Theme header background color as #RRGGBB. Blank uses the built-in default.",
+        format: :string,
+        default: nil
+      },
+      theme_main_menu_bg_color: {
+        description: "Theme main menu background color as #RRGGBB. Blank uses the built-in default.",
+        format: :string,
+        default: nil
+      },
+      theme_main_menu_selected_color: {
+        description: "Theme marker color of the selected main menu item as #RRGGBB. Blank uses the built-in default.",
+        format: :string,
+        default: nil
+      },
+      theme_primary_button_color: {
+        description: "Theme primary button color as #RRGGBB. Blank uses the built-in default.",
+        format: :string,
+        default: nil
+      },
       time_format: {
         format: :string,
         default: nil,

@@ -782,6 +782,12 @@ Redmine::MenuManager.map :admin_menu do |menu|
             last: true,
             icon: "info"
 
+  menu.push :theme_colors,
+            { controller: "/admin/settings/theme_colors_settings", action: :show },
+            if: ->(_) { User.current.admin? },
+            caption: :label_theme_colors,
+            icon: "paintbrush"
+
   menu.push :custom_style,
             { controller: "/custom_styles", action: :show },
             if: ->(_) { User.current.admin? },
