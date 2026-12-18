@@ -59,17 +59,19 @@
   --base-line-height: 1.5;
   --base-text-weight-bold: 600;
   --secondary-color: #bfbfbf;
-  --accent-color: #0F41B5;
-  --accent-color--major1: #0C3491;
-  --accent-color--major2: #09276D;
-  --accent-color--minor1: #CFD9F0;
-  --accent-color--minor2: #9FB3E1;
-  --accent-color--dark-mode: #6F8DD3;
+  // Custom default theme (see lib/open_project/custom_styles/color_themes.rb).
+  // Shades derived with DesignColor like the admin design page would do.
+  --accent-color: #1BB8FC;
+  --accent-color--major1: #1693CA;
+  --accent-color--major2: #106E97;
+  --accent-color--minor1: #D1F1FE;
+  --accent-color--minor2: #A4E3FE;
+  --accent-color--dark-mode: #76D4FD;
   --font-color-on-primary: #FFFFFF;
   --list-side-margin: 40px;
   --header-height: 55px;
-  --header-bg-color: #0F41B5;
-  --header-border-bottom-color: #0C3491;
+  --header-bg-color: #1A67A3;
+  --header-border-bottom-color: #175A8E;
   --header-border-bottom-width: 0;
   --header-item-font-size: 14px;
   --header-item-font-color: #FFFFFF;
@@ -80,11 +82,11 @@
   --main-menu-x-spacing: 12px;
   --main-menu-folded-width: 0px;
   --main-menu-border-color: #EAEAEA;
-  --main-menu-border-width: 1px;
+  --main-menu-border-width: 0px;
   --main-menu-item-height: 36px;
-  --main-menu-bg-color: #FFFFFF;
-  --main-menu-bg-selected-background: #0F41B5;
-  --main-menu-font-color: var(--body-font-color);
+  --main-menu-bg-color: #1E3A51;
+  --main-menu-bg-selected-background: #1A67A3;
+  --main-menu-font-color: #FFFFFF;
   --main-menu-resizer-color: var(--main-menu-border-color);
   --main-menu-selected-font-color: var(--main-menu-font-color);
   --main-menu-font-size: 14px;

@@ -34,8 +34,11 @@ module OpenProject::CustomStyles
     OpenProject::CustomStyles::ColorThemes::DEFAULT_THEME_NAME = "OpenProject (default)"
 
     PRIMER_PRIMARY_BUTTON_COLOR = "#1F883D"
-    ACCENT_COLOR = "#0F41B5"
-    DEFAULT_HEADER_BG_COLOR = "#0F41B5"
+    # Custom default theme. Keep in sync with
+    # frontend/src/global_styles/openproject/_variable_defaults.scss
+    ACCENT_COLOR = "#1BB8FC"
+    DEFAULT_HEADER_BG_COLOR = "#1A67A3"
+    DEFAULT_MAIN_MENU_BG_COLOR = "#1E3A51"
 
     THEMES = [
       {
@@ -44,8 +47,8 @@ module OpenProject::CustomStyles
           "primary-button-color" => PRIMER_PRIMARY_BUTTON_COLOR,
           "accent-color" => ACCENT_COLOR,
           "header-bg-color" => DEFAULT_HEADER_BG_COLOR,
-          "main-menu-bg-color" => "#FFFFFF",
-          "main-menu-bg-selected-background" => "#0F41B5"
+          "main-menu-bg-color" => DEFAULT_MAIN_MENU_BG_COLOR,
+          "main-menu-bg-selected-background" => DEFAULT_HEADER_BG_COLOR
         },
         logo: "logo_openproject_white_big.png",
         logo_dark: "logo_openproject_white_big.png",
